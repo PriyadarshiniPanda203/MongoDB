@@ -1,0 +1,685 @@
+Microsoft Windows [Version 10.0.26300.9711]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Priyadarshini Panda>mongosh
+Current Mongosh Log ID: 6ae17df56263326c186fb01c
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.0
+Using MongoDB:          9.0.4
+Using Mongosh:          2.14.0
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+------
+   The server generated these startup warnings when booting
+   2026-10-27T18:29:37.597+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> db.emp.find( {} , { _id: 0 , sal:1 , annualSalary:{$multiply : ["$sal" , 12]}})
+[
+  { sal: 800, annualSalary: 9600 },
+  { sal: 1600, annualSalary: 19200 },
+  { sal: 1250, annualSalary: 15000 },
+  { sal: 2975, annualSalary: 35700 },
+  { sal: 1250, annualSalary: 15000 },
+  { sal: 2850, annualSalary: 34200 },
+  { sal: 2450, annualSalary: 29400 },
+  { sal: 3000, annualSalary: 36000 },
+  { sal: 5000, annualSalary: 60000 },
+  { sal: 1500, annualSalary: 18000 },
+  { sal: 1100, annualSalary: 13200 },
+  { sal: 950, annualSalary: 11400 },
+  { sal: 3000, annualSalary: 36000 },
+  { sal: 1300, annualSalary: 15600 }
+]
+test> db.emp.find( {} , { _id: 0 , sal:1 , Half_Salary:{$divide : ["$sal" , 2]}})
+[
+  { sal: 800, Half_Salary: 400 },
+  { sal: 1600, Half_Salary: 800 },
+  { sal: 1250, Half_Salary: 625 },
+  { sal: 2975, Half_Salary: 1487.5 },
+  { sal: 1250, Half_Salary: 625 },
+  { sal: 2850, Half_Salary: 1425 },
+  { sal: 2450, Half_Salary: 1225 },
+  { sal: 3000, Half_Salary: 1500 },
+  { sal: 5000, Half_Salary: 2500 },
+  { sal: 1500, Half_Salary: 750 },
+  { sal: 1100, Half_Salary: 550 },
+  { sal: 950, Half_Salary: 475 },
+  { sal: 3000, Half_Salary: 1500 },
+  { sal: 1300, Half_Salary: 650 }
+]
+test> db.emp.find( {ename :"smith"} , { _id: 0 })
+[
+  {
+    empno: 7369,
+    ename: 'smith',
+    job: 'clerk',
+    mgr: 7902,
+    hiredate: ISODate('1980-12-17T00:00:00.000Z'),
+    sal: 800,
+    comm: null,
+    deptno: 20
+  }
+]
+test> db.emp.find()
+[
+  {
+    _id: ObjectId('6ae039f4f056bebef26851b7'),
+    empno: 7369,
+    ename: 'smith',
+    job: 'clerk',
+    mgr: 7902,
+    hiredate: ISODate('1980-12-17T00:00:00.000Z'),
+    sal: 800,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851b8'),
+    empno: 7499,
+    ename: 'allen',
+    job: 'salesman',
+    mgr: 7698,
+    hiredate: ISODate('1981-02-20T00:00:00.000Z'),
+    sal: 1600,
+    comm: 300,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851b9'),
+    empno: 7521,
+    ename: 'ward',
+    job: 'salesman',
+    mgr: 7698,
+    hiredate: ISODate('1981-02-22T00:00:00.000Z'),
+    sal: 1250,
+    comm: 500,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851ba'),
+    empno: 7566,
+    ename: 'jones',
+    job: 'manager',
+    mgr: 7839,
+    hiredate: ISODate('1981-04-02T00:00:00.000Z'),
+    sal: 2975,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851bb'),
+    empno: 7654,
+    ename: 'martin',
+    job: 'salesman',
+    mgr: 7698,
+    hiredate: ISODate('1981-09-28T00:00:00.000Z'),
+    sal: 1250,
+    comm: 1400,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851bc'),
+    empno: 7698,
+    ename: 'blake',
+    job: 'manager',
+    mgr: 7839,
+    hiredate: ISODate('1981-05-01T00:00:00.000Z'),
+    sal: 2850,
+    comm: null,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851bd'),
+    empno: 7782,
+    ename: 'clark',
+    job: 'manager',
+    mgr: 7839,
+    hiredate: ISODate('1981-06-09T00:00:00.000Z'),
+    sal: 2450,
+    comm: null,
+    deptno: 10
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851be'),
+    empno: 7788,
+    ename: 'scott',
+    job: 'analyst',
+    mgr: 7566,
+    hiredate: ISODate('1987-04-19T00:00:00.000Z'),
+    sal: 3000,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851bf'),
+    empno: 7839,
+    ename: 'king',
+    job: 'president',
+    mgr: null,
+    hiredate: ISODate('1981-11-17T00:00:00.000Z'),
+    sal: 5000,
+    comm: null,
+    deptno: 10
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c0'),
+    empno: 7844,
+    ename: 'turner',
+    job: 'salesman',
+    mgr: 7698,
+    hiredate: ISODate('1981-09-08T00:00:00.000Z'),
+    sal: 1500,
+    comm: 0,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c1'),
+    empno: 7876,
+    ename: 'adams',
+    job: 'clerk',
+    mgr: 7788,
+    hiredate: ISODate('1987-05-23T00:00:00.000Z'),
+    sal: 1100,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c2'),
+    empno: 7900,
+    ename: 'james',
+    job: 'clerk',
+    mgr: 7698,
+    hiredate: ISODate('1981-12-03T00:00:00.000Z'),
+    sal: 950,
+    comm: null,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c3'),
+    empno: 7902,
+    ename: 'ford',
+    job: 'analyst',
+    mgr: 7566,
+    hiredate: ISODate('1981-12-03T00:00:00.000Z'),
+    sal: 3000,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c4'),
+    empno: 7934,
+    ename: 'miller',
+    job: 'clerk',
+    mgr: 7782,
+    hiredate: ISODate('1982-01-23T00:00:00.000Z'),
+    sal: 1300,
+    comm: null,
+    deptno: 10
+  }
+]
+test> db.emp.find({ename : {$eq : "king"}} , {_id : 0})
+[
+  {
+    empno: 7839,
+    ename: 'king',
+    job: 'president',
+    mgr: null,
+    hiredate: ISODate('1981-11-17T00:00:00.000Z'),
+    sal: 5000,
+    comm: null,
+    deptno: 10
+  }
+]
+test> db.emp.find({ename : {$eq : "king"}} , {_id : 0})
+[
+  {
+    empno: 7839,
+    ename: 'king',
+    job: 'president',
+    mgr: null,
+    hiredate: ISODate('1981-11-17T00:00:00.000Z'),
+    sal: 5000,
+    comm: null,
+    deptno: 10
+  }
+]
+test> db.emp.find({ename : {$neq : "king"}} , {_id : 0 , ename : 1})
+MongoServerError[BadValue]: unknown operator: $neq
+test> db.emp.find({ename : {$ne : "king"}} , {_id : 0 , ename : 1})
+[
+  { ename: 'smith' },
+  { ename: 'allen' },
+  { ename: 'ward' },
+  { ename: 'jones' },
+  { ename: 'martin' },
+  { ename: 'blake' },
+  { ename: 'clark' },
+  { ename: 'scott' },
+  { ename: 'turner' },
+  { ename: 'adams' },
+  { ename: 'james' },
+  { ename: 'ford' },
+  { ename: 'miller' }
+]
+test> db.emp.find({deptno : {$ne : 10 }} , {_id : 0 , ename : 1 ,deptno : 1})
+[
+  { ename: 'smith', deptno: 20 },
+  { ename: 'allen', deptno: 30 },
+  { ename: 'ward', deptno: 30 },
+  { ename: 'jones', deptno: 20 },
+  { ename: 'martin', deptno: 30 },
+  { ename: 'blake', deptno: 30 },
+  { ename: 'scott', deptno: 20 },
+  { ename: 'turner', deptno: 30 },
+  { ename: 'adams', deptno: 20 },
+  { ename: 'james', deptno: 30 },
+  { ename: 'ford', deptno: 20 }
+]
+test> db.emp.find({sal: {$gt : 2000 }} , {_id : 0 , ename : 1 ,sal:1})
+[
+  { ename: 'jones', sal: 2975 },
+  { ename: 'blake', sal: 2850 },
+  { ename: 'clark', sal: 2450 },
+  { ename: 'scott', sal: 3000 },
+  { ename: 'king', sal: 5000 },
+  { ename: 'ford', sal: 3000 }
+]
+test> db.emp.find({sal: {$gt : 2000 }} , {_id : 0 , ename : 1 ,sal:1})
+[
+  { ename: 'jones', sal: 2975 },
+  { ename: 'blake', sal: 2850 },
+  { ename: 'clark', sal: 2450 },
+  { ename: 'scott', sal: 3000 },
+  { ename: 'king', sal: 5000 },
+  { ename: 'ford', sal: 3000 }
+]
+test> db.emp.find({sal: {$gte : 3000 }} , {_id : 0 , ename : 1 ,sal:1})
+[
+  { ename: 'scott', sal: 3000 },
+  { ename: 'king', sal: 5000 },
+  { ename: 'ford', sal: 3000 }
+]
+test> db.emp.find({sal: {$lt : 3000 }} , {_id : 0 , ename : 1 ,sal:1})
+[
+  { ename: 'smith', sal: 800 },
+  { ename: 'allen', sal: 1600 },
+  { ename: 'ward', sal: 1250 },
+  { ename: 'jones', sal: 2975 },
+  { ename: 'martin', sal: 1250 },
+  { ename: 'blake', sal: 2850 },
+  { ename: 'clark', sal: 2450 },
+  { ename: 'turner', sal: 1500 },
+  { ename: 'adams', sal: 1100 },
+  { ename: 'james', sal: 950 },
+  { ename: 'miller', sal: 1300 }
+]
+test> db.emp.find({sal: {$lt : 3000 }} , {_id : 0 , ename : 1 ,sal:1})
+[
+  { ename: 'smith', sal: 800 },
+  { ename: 'allen', sal: 1600 },
+  { ename: 'ward', sal: 1250 },
+  { ename: 'jones', sal: 2975 },
+  { ename: 'martin', sal: 1250 },
+  { ename: 'blake', sal: 2850 },
+  { ename: 'clark', sal: 2450 },
+  { ename: 'turner', sal: 1500 },
+  { ename: 'adams', sal: 1100 },
+  { ename: 'james', sal: 950 },
+  { ename: 'miller', sal: 1300 }
+]
+test> db.emp.find({sal: {$lte : 3000 }} , {_id : 0 , ename : 1 ,sal:1})
+[
+  { ename: 'smith', sal: 800 },
+  { ename: 'allen', sal: 1600 },
+  { ename: 'ward', sal: 1250 },
+  { ename: 'jones', sal: 2975 },
+  { ename: 'martin', sal: 1250 },
+  { ename: 'blake', sal: 2850 },
+  { ename: 'clark', sal: 2450 },
+  { ename: 'scott', sal: 3000 },
+  { ename: 'turner', sal: 1500 },
+  { ename: 'adams', sal: 1100 },
+  { ename: 'james', sal: 950 },
+  { ename: 'ford', sal: 3000 },
+  { ename: 'miller', sal: 1300 }
+]
+test> db.emp.find({ $and [{job: "clerk"} ,{ sal : {$gt : 1000} } ] },{_id:0 , ename:1 , job :1 , sal: 1})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:19)
+
+> 1 | db.emp.find({ $and [{job: "clerk"} ,{ sal : {$gt : 1000} } ] },{_id:0 , ename:1 , job :1 , sal: 1})
+    |                    ^
+  2 |
+
+test> db.emp.find({ $and [{job: "clerk"}, { sal : {$gt : 1000} } ] }, {_id:0 , ename:1 , job :1 , sal: 1})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:19)
+
+> 1 | db.emp.find({ $and [{job: "clerk"}, { sal : {$gt : 1000} } ] }, {_id:0 , ename:1 , job :1 , sal: 1})
+    |                    ^
+  2 |
+
+test> db.emp.find({ $and :[{job: "clerk"}, { sal : {$gt : 1000} } ] }, {_id:0 , ename:1 , job :1 , sal: 1})
+[
+  { ename: 'adams', job: 'clerk', sal: 1100 },
+  { ename: 'miller', job: 'clerk', sal: 1300 }
+]
+test> db.emp.find({ $or :[{deptno : 10 }, {deptno : 20} ] }, {_id:0 , ename:1 , job :1 , sal: 1})
+[
+  { ename: 'smith', job: 'clerk', sal: 800 },
+  { ename: 'jones', job: 'manager', sal: 2975 },
+  { ename: 'clark', job: 'manager', sal: 2450 },
+  { ename: 'scott', job: 'analyst', sal: 3000 },
+  { ename: 'king', job: 'president', sal: 5000 },
+  { ename: 'adams', job: 'clerk', sal: 1100 },
+  { ename: 'ford', job: 'analyst', sal: 3000 },
+  { ename: 'miller', job: 'clerk', sal: 1300 }
+]
+test> db.emp.find({ $or :[{deptno : 10 }, {deptno : 20} ] }, {_id:0 , ename:1 , job :1 , deptno:1})
+[
+  { ename: 'smith', job: 'clerk', deptno: 20 },
+  { ename: 'jones', job: 'manager', deptno: 20 },
+  { ename: 'clark', job: 'manager', deptno: 10 },
+  { ename: 'scott', job: 'analyst', deptno: 20 },
+  { ename: 'king', job: 'president', deptno: 10 },
+  { ename: 'adams', job: 'clerk', deptno: 20 },
+  { ename: 'ford', job: 'analyst', deptno: 20 },
+  { ename: 'miller', job: 'clerk', deptno: 10 }
+]
+test> db.emp.find({ $or :[{deptno : 10 , deptno:20} ] , {_id:0 , ename:1 , job :1 , deptno:1})
+Uncaught:
+SyntaxError: Unexpected token (1:50)
+
+> 1 | db.emp.find({ $or :[{deptno : 10 , deptno:20} ] , {_id:0 , ename:1 , job :1 , deptno:1})
+    |                                                   ^
+  2 |
+
+test> db.emp.find({ $or :[{deptno : 10 }, {deptno : 20} ] }, {_id:0 , ename:1 , job :1 , deptno:1})
+[
+  { ename: 'smith', job: 'clerk', deptno: 20 },
+  { ename: 'jones', job: 'manager', deptno: 20 },
+  { ename: 'clark', job: 'manager', deptno: 10 },
+  { ename: 'scott', job: 'analyst', deptno: 20 },
+  { ename: 'king', job: 'president', deptno: 10 },
+  { ename: 'adams', job: 'clerk', deptno: 20 },
+  { ename: 'ford', job: 'analyst', deptno: 20 },
+  { ename: 'miller', job: 'clerk', deptno: 10 }
+]
+test> db.emp.find({ $nor :[{deptno : 10 }, {deptno : 20} ] }, {_id:0 , ename:1 , job :1 , sal: 1})
+[
+  { ename: 'allen', job: 'salesman', sal: 1600 },
+  { ename: 'ward', job: 'salesman', sal: 1250 },
+  { ename: 'martin', job: 'salesman', sal: 1250 },
+  { ename: 'blake', job: 'manager', sal: 2850 },
+  { ename: 'turner', job: 'salesman', sal: 1500 },
+  { ename: 'james', job: 'clerk', sal: 950 }
+]
+test> db.emp.find({ $nor :[{deptno : 10 }, {deptno : 20} ] }, {_id:0 , ename:1 , job :1 , sal: 1})
+[
+  { ename: 'allen', job: 'salesman', sal: 1600 },
+  { ename: 'ward', job: 'salesman', sal: 1250 },
+  { ename: 'martin', job: 'salesman', sal: 1250 },
+  { ename: 'blake', job: 'manager', sal: 2850 },
+  { ename: 'turner', job: 'salesman', sal: 1500 },
+  { ename: 'james', job: 'clerk', sal: 950 }
+]
+test> db.emp.find({ $nor :[{deptno : 10 }, {deptno : 20} ] }, {_id:0 , ename:1 , job :1 , deptno:1})
+[
+  { ename: 'allen', job: 'salesman', deptno: 30 },
+  { ename: 'ward', job: 'salesman', deptno: 30 },
+  { ename: 'martin', job: 'salesman', deptno: 30 },
+  { ename: 'blake', job: 'manager', deptno: 30 },
+  { ename: 'turner', job: 'salesman', deptno: 30 },
+  { ename: 'james', job: 'clerk', deptno: 30 }
+]
+test> db.emp.find( ename:{$not: "king "} }, {_id:0 , ename:1 , job :1 , deptno:1})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:18)
+
+> 1 | db.emp.find( ename:{$not: "king "} }, {_id:0 , ename:1 , job :1 , deptno:1})
+    |                   ^
+  2 |
+
+test> db.emp.find( ename:{$not: {$eq :"king " } } }, {_id:0 , ename:1 , job :1 , deptno:1})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:18)
+
+> 1 | db.emp.find( ename:{$not: {$eq :"king " } } }, {_id:0 , ename:1 , job :1 , deptno:1})
+    |                   ^
+  2 |
+
+test> db.emp.find( ename:{$not: {$eq :{"king " } } }, {_id:0 , ename:1 , job :1 , deptno:1})
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:18)
+
+> 1 | db.emp.find( ename:{$not: {$eq :{"king " } } }, {_id:0 , ename:1 , job :1 , deptno:1})
+    |                   ^
+  2 |
+
+test> db.emp.find( {ename:{$not: {$eq :"king " } } }, {_id:0 , ename:1 , job :1 , deptno:1})
+[
+  { ename: 'smith', job: 'clerk', deptno: 20 },
+  { ename: 'allen', job: 'salesman', deptno: 30 },
+  { ename: 'ward', job: 'salesman', deptno: 30 },
+  { ename: 'jones', job: 'manager', deptno: 20 },
+  { ename: 'martin', job: 'salesman', deptno: 30 },
+  { ename: 'blake', job: 'manager', deptno: 30 },
+  { ename: 'clark', job: 'manager', deptno: 10 },
+  { ename: 'scott', job: 'analyst', deptno: 20 },
+  { ename: 'king', job: 'president', deptno: 10 },
+  { ename: 'turner', job: 'salesman', deptno: 30 },
+  { ename: 'adams', job: 'clerk', deptno: 20 },
+  { ename: 'james', job: 'clerk', deptno: 30 },
+  { ename: 'ford', job: 'analyst', deptno: 20 },
+  { ename: 'miller', job: 'clerk', deptno: 10 }
+]
+test> db.emp.find( {deptno:{$in:[10,20]} }, {_id:0 , ename:1 , job :1 , deptno:1})
+[
+  { ename: 'smith', job: 'clerk', deptno: 20 },
+  { ename: 'jones', job: 'manager', deptno: 20 },
+  { ename: 'clark', job: 'manager', deptno: 10 },
+  { ename: 'scott', job: 'analyst', deptno: 20 },
+  { ename: 'king', job: 'president', deptno: 10 },
+  { ename: 'adams', job: 'clerk', deptno: 20 },
+  { ename: 'ford', job: 'analyst', deptno: 20 },
+  { ename: 'miller', job: 'clerk', deptno: 10 }
+]
+test> db.emp.find( {deptno:{$nin:[10,20]} }, {_id:0 , ename:1 , job :1 , deptno:1})
+[
+  { ename: 'allen', job: 'salesman', deptno: 30 },
+  { ename: 'ward', job: 'salesman', deptno: 30 },
+  { ename: 'martin', job: 'salesman', deptno: 30 },
+  { ename: 'blake', job: 'manager', deptno: 30 },
+  { ename: 'turner', job: 'salesman', deptno: 30 },
+  { ename: 'james', job: 'clerk', deptno: 30 }
+]
+test> db.course.insertMany([ { s1:"kevin", age:22, clg:true }, { s2:"Ryan", age:23 } ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6ae195096263326c186fb01d'),
+    '1': ObjectId('6ae195096263326c186fb01e')
+  }
+}
+test> db.course.find()
+[
+  {
+    _id: ObjectId('6ae195096263326c186fb01d'),
+    s1: 'kevin',
+    age: 22,
+    clg: true
+  },
+  { _id: ObjectId('6ae195096263326c186fb01e'), s2: 'Ryan', age: 23 }
+]
+test> db.course.find({clg: {$exists:true}})
+[
+  {
+    _id: ObjectId('6ae195096263326c186fb01d'),
+    s1: 'kevin',
+    age: 22,
+    clg: true
+  }
+]
+test> db.course.find({clg: {$exists:false}})
+[ { _id: ObjectId('6ae195096263326c186fb01e'), s2: 'Ryan', age: 23 } ]
+test> db.course.find({ename : {$type:2}})
+
+test> db.emp.find({ename : {$type:2}})
+[
+  {
+    _id: ObjectId('6ae039f4f056bebef26851b7'),
+    empno: 7369,
+    ename: 'smith',
+    job: 'clerk',
+    mgr: 7902,
+    hiredate: ISODate('1980-12-17T00:00:00.000Z'),
+    sal: 800,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851b8'),
+    empno: 7499,
+    ename: 'allen',
+    job: 'salesman',
+    mgr: 7698,
+    hiredate: ISODate('1981-02-20T00:00:00.000Z'),
+    sal: 1600,
+    comm: 300,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851b9'),
+    empno: 7521,
+    ename: 'ward',
+    job: 'salesman',
+    mgr: 7698,
+    hiredate: ISODate('1981-02-22T00:00:00.000Z'),
+    sal: 1250,
+    comm: 500,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851ba'),
+    empno: 7566,
+    ename: 'jones',
+    job: 'manager',
+    mgr: 7839,
+    hiredate: ISODate('1981-04-02T00:00:00.000Z'),
+    sal: 2975,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851bb'),
+    empno: 7654,
+    ename: 'martin',
+    job: 'salesman',
+    mgr: 7698,
+    hiredate: ISODate('1981-09-28T00:00:00.000Z'),
+    sal: 1250,
+    comm: 1400,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851bc'),
+    empno: 7698,
+    ename: 'blake',
+    job: 'manager',
+    mgr: 7839,
+    hiredate: ISODate('1981-05-01T00:00:00.000Z'),
+    sal: 2850,
+    comm: null,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851bd'),
+    empno: 7782,
+    ename: 'clark',
+    job: 'manager',
+    mgr: 7839,
+    hiredate: ISODate('1981-06-09T00:00:00.000Z'),
+    sal: 2450,
+    comm: null,
+    deptno: 10
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851be'),
+    empno: 7788,
+    ename: 'scott',
+    job: 'analyst',
+    mgr: 7566,
+    hiredate: ISODate('1987-04-19T00:00:00.000Z'),
+    sal: 3000,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851bf'),
+    empno: 7839,
+    ename: 'king',
+    job: 'president',
+    mgr: null,
+    hiredate: ISODate('1981-11-17T00:00:00.000Z'),
+    sal: 5000,
+    comm: null,
+    deptno: 10
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c0'),
+    empno: 7844,
+    ename: 'turner',
+    job: 'salesman',
+    mgr: 7698,
+    hiredate: ISODate('1981-09-08T00:00:00.000Z'),
+    sal: 1500,
+    comm: 0,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c1'),
+    empno: 7876,
+    ename: 'adams',
+    job: 'clerk',
+    mgr: 7788,
+    hiredate: ISODate('1987-05-23T00:00:00.000Z'),
+    sal: 1100,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c2'),
+    empno: 7900,
+    ename: 'james',
+    job: 'clerk',
+    mgr: 7698,
+    hiredate: ISODate('1981-12-03T00:00:00.000Z'),
+    sal: 950,
+    comm: null,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c3'),
+    empno: 7902,
+    ename: 'ford',
+    job: 'analyst',
+    mgr: 7566,
+    hiredate: ISODate('1981-12-03T00:00:00.000Z'),
+    sal: 3000,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c4'),
+    empno: 7934,
+    ename: 'miller',
+    job: 'clerk',
+    mgr: 7782,
+    hiredate: ISODate('1982-01-23T00:00:00.000Z'),
+    sal: 1300,
+    comm: null,
+    deptno: 10
+  }
+]
+test>

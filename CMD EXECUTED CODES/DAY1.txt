@@ -1,0 +1,464 @@
+Microsoft Windows [Version 10.0.26200.9711]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Priyadarshini Panda>mongod --version
+db version v9.0.4
+Build Info: {
+    "version": "9.0.4",
+    "gitVersion": "64ade602b836c9adeffba7fa038c887ffab56196",
+    "modules": [],
+    "allocator": "tcmalloc-gperf",
+    "javascriptEngine": "mozjs-wasm",
+    "environment": {
+        "distmod": "windows",
+        "distarch": "amd64",
+        "target_arch": "amd64"
+    }
+}
+
+C:\Users\Priyadarshini Panda>mongosh
+Current Mongosh Log ID: 6ae02d7df056bebef26851b1
+Connecting to:          mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.14.0
+Using MongoDB:          9.0.4
+Using Mongosh:          2.14.0
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+
+To help improve our products, pseudo-anonymous usage data is collected from interactive and agentic sessions only, and sent to MongoDB periodically (https://www.mongodb.com/legal/privacy-policy).
+You can opt-out by running the disableTelemetry() command.
+
+------
+   The server generated these startup warnings when booting
+   2026-10-26T12:15:21.402+05:30: Access control is not enabled for the database. Read and write access to data and configuration is unrestricted
+------
+
+test> show dbs
+admin   40.00 KiB
+config  48.00 KiB
+local   40.00 KiB
+test> show database
+MongoshInvalidInputError: [COMMON-10001] 'database' is not a valid argument for "show".
+test> show databases
+admin   40.00 KiB
+config  48.00 KiB
+local   40.00 KiB
+test> show tables
+
+test> show tables
+
+test> show collections
+
+test> db.createCollection("shell")
+{ ok: 1 }
+test> show collections
+shell
+test> show tables
+shell
+test> db.university.insert({name:"mongo"})
+DeprecationWarning: Collection.insert() is deprecated. Use insertOne, insertMany, or bulkWrite.
+{
+  acknowledged: true,
+  insertedIds: { '0': ObjectId('6ae02ec9f056bebef26851b2') }
+}
+test> db.createCollection("stud")
+{ ok: 1 }
+test> show collection
+MongoshInvalidInputError: [COMMON-10001] 'collection' is not a valid argument for "show".
+test> show collections
+shell
+stud
+university
+test> db.crud.insertMany([])
+MongoInvalidArgumentError: Invalid BulkOperation, Batch cannot be empty
+test> db.crud.insertMany(
+| [
+| {
+| name:"priya",
+| age:24 },
+| {
+| name:"visu" ,
+| age:90} ] )
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6ae03780f056bebef26851b3'),
+    '1': ObjectId('6ae03780f056bebef26851b4')
+  }
+}
+test> db.crud.insertMany(
+| | [
+| | {
+| | name:"Satya",
+| | age:24 },
+| | {
+| | name:"sudhir" ,
+| | age:30} ] )
+Uncaught:
+SyntaxError: Unexpected token (2:0)
+
+  1 | db.crud.insertMany(
+> 2 | | [
+    | ^
+  3 | | {
+  4 | | name:"Satya",
+  5 | | age:24 },
+
+test>
+| test> db.crud.insertMany(
+|  [
+|  {
+|  name:"Satya",
+|  age:24 },
+|  {
+|  name:"sudhir" ,
+| age:30} ] )
+ReferenceError: test is not defined
+test>  db.crud.insertMany(
+| |  [
+| |  {
+| |  name:"Satya",
+| |  age:24 },
+| |  {
+| |  name:"sudhir" ,age:30} ] )
+Uncaught:
+SyntaxError: Unexpected token (2:0)
+
+  1 |  db.crud.insertMany(
+> 2 | |  [
+    | ^
+  3 | |  {
+  4 | |  name:"Satya",
+  5 | |  age:24 },
+
+test>  db.crud.insertMany(
+|   [
+|   {
+|   name:"Satya",
+|   age:24 },
+|   {
+| name:"sudhir" ,age:30} ] )
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6ae038e3f056bebef26851b5'),
+    '1': ObjectId('6ae038e3f056bebef26851b6')
+  }
+}
+test> db.crud.find({})
+[
+  { _id: ObjectId('6ae03780f056bebef26851b3'), name: 'priya', age: 24 },
+  { _id: ObjectId('6ae03780f056bebef26851b4'), name: 'visu', age: 90 },
+  { _id: ObjectId('6ae038e3f056bebef26851b5'), name: 'Satya', age: 24 },
+  { _id: ObjectId('6ae038e3f056bebef26851b6'), name: 'sudhir', age: 30 }
+]
+test> db.crud.find({name:"visu"})
+[
+  { _id: ObjectId('6ae03780f056bebef26851b4'), name: 'visu', age: 90 }
+]
+test> db.crud.find({age : 24})
+[
+  { _id: ObjectId('6ae03780f056bebef26851b3'), name: 'priya', age: 24 },
+  { _id: ObjectId('6ae038e3f056bebef26851b5'), name: 'Satya', age: 24 }
+]
+test> db.crud.findOne({age : 24})
+{ _id: ObjectId('6ae03780f056bebef26851b3'), name: 'priya', age: 24 }
+test> db.crud.findOne({})
+{ _id: ObjectId('6ae03780f056bebef26851b3'), name: 'priya', age: 24 }
+test> db.emp.insertMany([ { empno: 7369, ename: "smith", job: "clerk", mgr: 7902, hiredate: new Date("1980-12-17"), sal: 800, comm: null, deptno: 20, }, { empno: 7499, ename: "allen", job: "salesman", mgr: 7698, hiredate: new Date("1981-02-20"), sal: 1600, comm: 300, deptno: 30, }, { empno: 7521, ename: "ward", job: "salesman", mgr: 7698, hiredate: new Date("1981-02-22"), sal: 1250, comm: 500, deptno: 30, }, { empno: 7566, ename: "jones", job: "manager", mgr: 7839, hiredate: new Date("1981-04-02"), sal: 2975, comm: null, deptno: 20, }, { empno: 7654, ename: "martin", job: "salesman", mgr: 7698, hiredate: new Date("1981-09-28"), sal: 1250, comm: 1400, deptno: 30, }, { empno: 7698, ename: "blake", job: "manager", mgr: 7839, hiredate: new Date("1981-05-01"), sal: 2850, comm: null, deptno: 30, }, { empno: 7782, ename: "clark", job: "manager", mgr: 7839, hiredate: new Date("1981-06-09"), sal: 2450, comm: null, deptno: 10, }, { empno: 7788, ename: "scott", job: "analyst", mgr: 7566, hiredate: new Date("1987-04-19"), sal: 3000, comm: null, deptno: 20, }, { empno: 7839, eename: "king", job: "president", mgr: null, hiredate: new Date("1981-11-17"), sal: 5000, comm: null, deptno: 10, }, { emempno: 7844, ename: "turner", job: "salesman", mgr: 7698, hiredate: new Date("1981-09-08"), sal: 1500, comm: 0, deptno: 30, }, { empno: 7876, ename: "adams", job: "clerk", mgr: 7788, hiredate: new Date("1987-05-23"), sal: 1100, comm: null, deptno: 20, }, { empno: 7900, ename: "james", job: "clerk", mgr: 7698, hiredate: new Date("1981-12-03"), sal: 950, comm: null, deptno: 30, }, { empno: 7902, ename: "ford", job: "analyst", mgr: 7566, hiredate: new Date("1981-12-03"), sal: 3000, comm: null, deptno: 20, }, { empno: 7934, ename: "miller", job: "clerk", mgr: 7782, hiredate: new Date("1982-01-23"), sal: 1300, comm: null, deptno: 10, } ]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6ae039f4f056bebef26851b7'),
+    '1': ObjectId('6ae039f4f056bebef26851b8'),
+    '2': ObjectId('6ae039f4f056bebef26851b9'),
+    '3': ObjectId('6ae039f4f056bebef26851ba'),
+    '4': ObjectId('6ae039f4f056bebef26851bb'),
+    '5': ObjectId('6ae039f4f056bebef26851bc'),
+    '6': ObjectId('6ae039f4f056bebef26851bd'),
+    '7': ObjectId('6ae039f4f056bebef26851be'),
+    '8': ObjectId('6ae039f4f056bebef26851bf'),
+    '9': ObjectId('6ae039f4f056bebef26851c0'),
+    '10': ObjectId('6ae039f4f056bebef26851c1'),
+    '11': ObjectId('6ae039f4f056bebef26851c2'),
+    '12': ObjectId('6ae039f4f056bebef26851c3'),
+    '13': ObjectId('6ae039f4f056bebef26851c4')
+  }
+}
+test> db.dept.insertMany([ { deptno: 10, dname: "accounting", loc: "new york" }, { deptno: 20, dname: "research", loc: "dallas" }, { deptno: 30, dname: "sales", loc: "chicago" }, { deptno: 40, dname: "operation", loc: "boston" }, ]);
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6ae03a23f056bebef26851c5'),
+    '1': ObjectId('6ae03a23f056bebef26851c6'),
+    '2': ObjectId('6ae03a23f056bebef26851c7'),
+    '3': ObjectId('6ae03a23f056bebef26851c8')
+  }
+}
+test> db.emp.find({})
+[
+  {
+    _id: ObjectId('6ae039f4f056bebef26851b7'),
+    empno: 7369,
+    ename: 'smith',
+    job: 'clerk',
+    mgr: 7902,
+    hiredate: ISODate('1980-12-17T00:00:00.000Z'),
+    sal: 800,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851b8'),
+    empno: 7499,
+    ename: 'allen',
+    job: 'salesman',
+    mgr: 7698,
+    hiredate: ISODate('1981-02-20T00:00:00.000Z'),
+    sal: 1600,
+    comm: 300,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851b9'),
+    empno: 7521,
+    ename: 'ward',
+    job: 'salesman',
+    mgr: 7698,
+    hiredate: ISODate('1981-02-22T00:00:00.000Z'),
+    sal: 1250,
+    comm: 500,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851ba'),
+    empno: 7566,
+    ename: 'jones',
+    job: 'manager',
+    mgr: 7839,
+    hiredate: ISODate('1981-04-02T00:00:00.000Z'),
+    sal: 2975,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851bb'),
+    empno: 7654,
+    ename: 'martin',
+    job: 'salesman',
+    mgr: 7698,
+    hiredate: ISODate('1981-09-28T00:00:00.000Z'),
+    sal: 1250,
+    comm: 1400,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851bc'),
+    empno: 7698,
+    ename: 'blake',
+    job: 'manager',
+    mgr: 7839,
+    hiredate: ISODate('1981-05-01T00:00:00.000Z'),
+    sal: 2850,
+    comm: null,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851bd'),
+    empno: 7782,
+    ename: 'clark',
+    job: 'manager',
+    mgr: 7839,
+    hiredate: ISODate('1981-06-09T00:00:00.000Z'),
+    sal: 2450,
+    comm: null,
+    deptno: 10
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851be'),
+    empno: 7788,
+    ename: 'scott',
+    job: 'analyst',
+    mgr: 7566,
+    hiredate: ISODate('1987-04-19T00:00:00.000Z'),
+    sal: 3000,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851bf'),
+    empno: 7839,
+    ename: 'king',
+    job: 'president',
+    mgr: null,
+    hiredate: ISODate('1981-11-17T00:00:00.000Z'),
+    sal: 5000,
+    comm: null,
+    deptno: 10
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c0'),
+    empno: 7844,
+    ename: 'turner',
+    job: 'salesman',
+    mgr: 7698,
+    hiredate: ISODate('1981-09-08T00:00:00.000Z'),
+    sal: 1500,
+    comm: 0,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c1'),
+    empno: 7876,
+    ename: 'adams',
+    job: 'clerk',
+    mgr: 7788,
+    hiredate: ISODate('1987-05-23T00:00:00.000Z'),
+    sal: 1100,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c2'),
+    empno: 7900,
+    ename: 'james',
+    job: 'clerk',
+    mgr: 7698,
+    hiredate: ISODate('1981-12-03T00:00:00.000Z'),
+    sal: 950,
+    comm: null,
+    deptno: 30
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c3'),
+    empno: 7902,
+    ename: 'ford',
+    job: 'analyst',
+    mgr: 7566,
+    hiredate: ISODate('1981-12-03T00:00:00.000Z'),
+    sal: 3000,
+    comm: null,
+    deptno: 20
+  },
+  {
+    _id: ObjectId('6ae039f4f056bebef26851c4'),
+    empno: 7934,
+    ename: 'miller',
+    job: 'clerk',
+    mgr: 7782,
+    hiredate: ISODate('1982-01-23T00:00:00.000Z'),
+    sal: 1300,
+    comm: null,
+    deptno: 10
+  }
+]
+test> db.dept.find(
+| {},
+| {
+|   _id:0,dname:1,loc:1
+| }
+| )
+[
+  { dname: 'accounting', loc: 'new york' },
+  { dname: 'research', loc: 'dallas' },
+  { dname: 'sales', loc: 'chicago' },
+  { dname: 'operation', loc: 'boston' }
+]
+test> db.emp.find(
+| {},
+| {
+|   _id:0 , sal:1 , Salary:"$sal"
+| }
+| )
+[
+  { sal: 800, Salary: 800 },
+  { sal: 1600, Salary: 1600 },
+  { sal: 1250, Salary: 1250 },
+  { sal: 2975, Salary: 2975 },
+  { sal: 1250, Salary: 1250 },
+  { sal: 2850, Salary: 2850 },
+  { sal: 2450, Salary: 2450 },
+  { sal: 3000, Salary: 3000 },
+  { sal: 5000, Salary: 5000 },
+  { sal: 1500, Salary: 1500 },
+  { sal: 1100, Salary: 1100 },
+  { sal: 950, Salary: 950 },
+  { sal: 3000, Salary: 3000 },
+  { sal: 1300, Salary: 1300 }
+]
+test> db.emp.find( {}, { _id: 0,empno:1 , Employeenumber:"$empno" , comm:1 , Commission:"$comm"} )
+[
+  { empno: 7369, comm: null, Employeenumber: 7369, Commission: null },
+  { empno: 7499, comm: 300, Employeenumber: 7499, Commission: 300 },
+  { empno: 7521, comm: 500, Employeenumber: 7521, Commission: 500 },
+  { empno: 7566, comm: null, Employeenumber: 7566, Commission: null },
+  { empno: 7654, comm: 1400, Employeenumber: 7654, Commission: 1400 },
+  { empno: 7698, comm: null, Employeenumber: 7698, Commission: null },
+  { empno: 7782, comm: null, Employeenumber: 7782, Commission: null },
+  { empno: 7788, comm: null, Employeenumber: 7788, Commission: null },
+  { empno: 7839, comm: null, Employeenumber: 7839, Commission: null },
+  { empno: 7844, comm: 0, Employeenumber: 7844, Commission: 0 },
+  { empno: 7876, comm: null, Employeenumber: 7876, Commission: null },
+  { empno: 7900, comm: null, Employeenumber: 7900, Commission: null },
+  { empno: 7902, comm: null, Employeenumber: 7902, Commission: null },
+  { empno: 7934, comm: null, Employeenumber: 7934, Commission: null }
+]
+test> db.emp.find( {}, { _id: 0, Employeenumber:"$empno" , Commission:"$comm"} )
+[
+  { Employeenumber: 7369, Commission: null },
+  { Employeenumber: 7499, Commission: 300 },
+  { Employeenumber: 7521, Commission: 500 },
+  { Employeenumber: 7566, Commission: null },
+  { Employeenumber: 7654, Commission: 1400 },
+  { Employeenumber: 7698, Commission: null },
+  { Employeenumber: 7782, Commission: null },
+  { Employeenumber: 7788, Commission: null },
+  { Employeenumber: 7839, Commission: null },
+  { Employeenumber: 7844, Commission: 0 },
+  { Employeenumber: 7876, Commission: null },
+  { Employeenumber: 7900, Commission: null },
+  { Employeenumber: 7902, Commission: null },
+  { Employeenumber: 7934, Commission: null }
+]
+test> db.emp.find( {}, { _id:0 ,sal:1 , bonus:{$add :["$sal" , 500 ]} )
+Uncaught:
+SyntaxError: Unexpected token, expected "," (1:64)
+
+> 1 | db.emp.find( {}, { _id:0 ,sal:1 , bonus:{$add :["$sal" , 500 ]} )
+    |                                                                 ^
+  2 |
+
+test> db.emp.find( {}, { _id:0 ,sal:1 , bonus:{$add :["$sal" , 500 ]} } )
+[
+  { sal: 800, bonus: 1300 },
+  { sal: 1600, bonus: 2100 },
+  { sal: 1250, bonus: 1750 },
+  { sal: 2975, bonus: 3475 },
+  { sal: 1250, bonus: 1750 },
+  { sal: 2850, bonus: 3350 },
+  { sal: 2450, bonus: 2950 },
+  { sal: 3000, bonus: 3500 },
+  { sal: 5000, bonus: 5500 },
+  { sal: 1500, bonus: 2000 },
+  { sal: 1100, bonus: 1600 },
+  { sal: 950, bonus: 1450 },
+  { sal: 3000, bonus: 3500 },
+  { sal: 1300, bonus: 1800 }
+]
+test> db.emp.find( {}, { _id:0 ,sal:1 , penalty:{$subtract:["$sal" , 200 ]} } )
+[
+  { sal: 800, penalty: 600 },
+  { sal: 1600, penalty: 1400 },
+  { sal: 1250, penalty: 1050 },
+  { sal: 2975, penalty: 2775 },
+  { sal: 1250, penalty: 1050 },
+  { sal: 2850, penalty: 2650 },
+  { sal: 2450, penalty: 2250 },
+  { sal: 3000, penalty: 2800 },
+  { sal: 5000, penalty: 4800 },
+  { sal: 1500, penalty: 1300 },
+  { sal: 1100, penalty: 900 },
+  { sal: 950, penalty: 750 },
+  { sal: 3000, penalty: 2800 },
+  { sal: 1300, penalty: 1100 }
+]
